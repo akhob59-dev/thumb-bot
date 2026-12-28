@@ -49,13 +49,19 @@ LIMIT_KNEE = 0.55
 # Feedback room (seconds), one delay per channel, and its decay.
 ROOM_L, ROOM_R, ROOM_FB = 0.113, 0.137, 0.30
 
-def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, seed=None):
+def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9,
+               seed=None, loopable=False):
     """One continuous STEREO piece for the WHOLE video.
 
     style="calm"  : the long-video bed - string pad, a piano motif, an
                      eighth-note arpeggio, sub bass and a soft kick/shaker,
                      with an energy arc that breathes every 8 chords so a
-                     long track never flatlines into wallpaper.
+                     long track never flatlines into wallpaper.  Every video
+                     ALSO rolls its own palette (pad colour, melody timbre,
+                     tempo, arpeggio shape, optional drums, brightness), so
+                     two episodes never share a sound - the owner hears a
+                     fresh, gentle piece each time instead of one loop
+                     wearing out.
     style="trend" : the Shorts bed - the same chord vocabulary but a driving
                      kick, off-beat hats, claps on 2 and 4 and a brighter
                      hook, so it reads as a hook inside the first second.
@@ -64,6 +70,11 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
     third-party audio - so every track is 100% original and copyright-free.
     Only key, tempo, motif and energy shape change per video, so no two
     uploads share a soundtrack.
+
+    loopable: synthesise exactly one 8-chord loop instead of the full
+    duration; the caller repeats it with ffmpeg -stream_loop -1 (the pad
+    fades to silence at every chord edge, so the seam is inaudible) and a
+    12-minute bed costs 38 seconds of synthesis instead of 12 minutes.
 
     gain: peak level after normalisation (shorts sit quieter on purpose).
     """
@@ -74,6 +85,9 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
     key_shift = rng.choice([-7,-5,-4,-3,-2,0,2,3,4,5,7])
     chords = [[n + key_shift for n in ch] for ch in rng.choice(PROGRESSIONS)]
     steps = 8                              # eighth-notes per chord
+    # palette defaults (non-calm styles keep their classic sound)
+    pad_kind, mel_kind, mel_oct = "strings", "piano", 0
+    drums, lp_cut, arp_pat = True, None, ARP
     if style == "trend":
         beat = rng.choice([0.30, 0.34, 0.38])   # upbeat Shorts tempo
         g_pad, g_mel, g_arp = 0.040, 0.190, 0.070
@@ -103,10 +117,22 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
         # The bed sits UNDER narration-less puzzle music: bright melody and
         # arpeggio lead, rhythm only supports. Bass and kick stay low so the
         # track does not collapse into sub-bass rumble.
-        beat = rng.choice([0.55, 0.62, 0.7])    # unhurried long-video tempo
+        beat = rng.choice([0.50, 0.55, 0.60, 0.65, 0.70, 0.78])
         g_pad, g_mel, g_arp = 0.045, 0.135, 0.065
-        g_kick, g_hat, g_clap, g_bass = 0.11, 0.05, 0.06, 0.085
+        g_kick, g_hat, g_clap, g_bass = 0.10, 0.035, 0.06, 0.085
         root_oct, e_lo = -12, 0.72
+        # per-video palette: each episode rolls its own colour so no two
+        # uploads sound like the same track wearing a different key.
+        pad_kind = rng.choice(("strings", "warm", "air"))
+        mel_kind = rng.choice(("piano", "bell", "piano", "piano"))
+        mel_oct = rng.choice((0, 0, 0, 12))
+        drums = rng.random() > 0.35          # ~1/3 of videos: pure ambient
+        lp_cut = rng.uniform(2800, 9500)     # per-video brightness (soft LP)
+        arp_pat = rng.choice((ARP, (0,2,3,1,2,1), (3,1,0,2,0,1),
+                              (0,1,3,2,1,0), (2,0,1,3,1,2)))
+        if not drums:
+            g_kick, g_hat = 0.0, 0.0
+        gain *= 0.86                          # gentle peak: never ear-splitting
 
     total = int(seconds * sr)
     # snap to a whole number of chords: the pad already fades in and out per
@@ -115,6 +141,8 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
     # minutes of sample-by-sample Python.
     seg_len = int(steps * beat * sr)
     total = max(seg_len, -(-total // seg_len) * seg_len)
+    if loopable:
+        total = seg_len * 8                 # exactly one breathing cycle
     L, R = [0.0] * total, [0.0] * total
     motif = MOTIFS[rng.randrange(len(MOTIFS))]
     vib_hz, vib_amt = rng.uniform(4.5, 5.5), 0.004
@@ -130,39 +158,55 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
         """Build over 8 chords then reset - keeps a long bed alive."""
         return e_lo + (1.0 - e_lo) * min(1.0, (ci % 8) / 5.0)
 
-    # --- string pad: slow attack, vibrato, spread across the stereo field ---
+    # --- pad: slow attack, vibrato, spread across the stereo field --------
+    # pad_kind (calm only): "strings" = classic stack, "warm" = slower
+    # attack + fewer overtones, "air" = detuned unison with a third partial.
     t0, ci = 0, 0
+    atk = 2.0 if pad_kind == "warm" else 1.2
+    h2 = 0.15 if pad_kind == "warm" else 0.30
+    h3 = 0.12 if pad_kind == "air" else 0.0
+    det = 0.003 if pad_kind == "air" else 0.0
     while t0 < total:
         chord = chords[ci % len(chords)]
         for k, note in enumerate(chord):
             fr = f(note - 12)
             for j in range(min(seg_len, total - t0)):
                 t = j / sr
-                env = min(1, t/1.2) * min(1, (seg_len/sr - t)/1.5)
+                env = min(1, t/atk) * min(1, (seg_len/sr - t)/1.5)
                 vib = 1 + vib_amt*math.sin(2*math.pi*vib_hz*t)
+                s = math.sin(2*math.pi*fr*vib*t)
+                if det:
+                    s = 0.5 * (s + math.sin(2*math.pi*fr*(1 + det)*vib*t))
                 v = g_pad * env * (
-                    math.sin(2*math.pi*fr*vib*t)
-                    + 0.3*math.sin(2*math.pi*2.001*fr*t))
+                    s + h2*math.sin(2*math.pi*2.001*fr*t)
+                    + h3*math.sin(2*math.pi*3.002*fr*t))
                 put(t0 + j, v, 1.0, 0.80 + 0.06*k)
         t0 += seg_len; ci += 1
 
-    # --- piano motif: one shaped phrase per chord, beats 1-4 ---------------
+    # --- melody: one shaped phrase per chord, beats 1-4 -------------------
+    # mel_kind "piano" = the classic pluck stack, "bell" = 2-op FM chime
+    # (calm videos roll between them; mel_oct lifts some to music-box pitch)
     t0, ci = 0, 0
     while t0 < total:
         chord = chords[ci % len(chords)]
         tones = [chord[0], chord[1], chord[2], chord[0] + 12]
         e = energy(ci)
         for m in range(4):
-            fr = f(tones[motif[m] % 4] + 12)
+            fr = f(tones[motif[m] % 4] + 12 + mel_oct)
             start = t0 + int(m * 2 * beat * sr)
             dur = int(rng.uniform(1.1, 1.7)*sr)
             for j in range(min(dur, total - start)):
                 t = j / sr
                 env = math.exp(-1.8*t)
-                v = g_mel * e * env * (
-                    math.sin(2*math.pi*fr*t)
-                    + 0.5*math.sin(2*math.pi*2*fr*t)*math.exp(-2*t)
-                    + 0.25*math.sin(2*math.pi*3*fr*t)*math.exp(-4*t))
+                if mel_kind == "bell":
+                    mod = 2.2 * math.exp(-3.5*t) * math.sin(
+                        2*math.pi*3.51*fr*t)
+                    v = g_mel * e * env * math.sin(2*math.pi*fr*t + mod)
+                else:
+                    v = g_mel * e * env * (
+                        math.sin(2*math.pi*fr*t)
+                        + 0.5*math.sin(2*math.pi*2*fr*t)*math.exp(-2*t)
+                        + 0.25*math.sin(2*math.pi*3*fr*t)*math.exp(-4*t))
                 put(start + j, v, 0.9, 1.0)
         t0 += seg_len; ci += 1
 
@@ -172,7 +216,7 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
         chord = chords[ci % len(chords)]
         e = energy(ci)
         for s in range(steps):
-            fr = f(chord[ARP[s % len(ARP)]])
+            fr = f(chord[arp_pat[s % len(arp_pat)]])
             start = t0 + int(s * beat * sr)
             dur = int(1.6 * beat * sr)
             for j in range(min(dur, total - start)):
@@ -230,6 +274,16 @@ def make_music(path, seconds=75, sr=44100, rng=None, style="calm", gain=0.9, see
         if d:
             for i in range(d, total):
                 buf[i] += ROOM_FB * buf[i - d]
+
+    # --- per-video brightness: one-pole lowpass tames the shaker hiss and
+    # gives each calm episode its own dark-to-sparkly colour --------------
+    if lp_cut:
+        a = 1.0 - math.exp(-2*math.pi*lp_cut/sr)
+        for ch in (L, R):
+            y = 0.0
+            for i in range(total):
+                y += a * (ch[i] - y)
+                ch[i] = y
 
     # --- soft limiter: the kick peaks would otherwise drag the whole track
     # down ~3 dB when we peak-normalise. Scale first so the knee sits at a
@@ -309,7 +363,7 @@ def board_frame(pz, i, out_dir, tag, w, h, suffix="q"):
 STYLES = ("lofi", "dreamy", "uplift", "epic", "trend", "calm")
 
 
-def _unique_music(out_dir, tag, seconds, style=None):
+def _unique_music(out_dir, tag, seconds, style=None, loopable=False):
     """One fresh, unique piece per video — style + seed come from the tag, so
     every upload sounds different and re-runs of the same tag are stable.
 
@@ -321,7 +375,8 @@ def _unique_music(out_dir, tag, seconds, style=None):
     h = hashlib.md5(tag.encode()).hexdigest()
     style = style or STYLES[int(h[:2], 16) % len(STYLES)]
     path = os.path.join(out_dir, f"{tag}_music_{style}.wav")
-    make_music(path, seconds=seconds, style=style, seed=int(h, 16))
+    make_music(path, seconds=seconds, style=style, seed=int(h, 16),
+               loopable=loopable)
     return path
 
 
@@ -331,7 +386,7 @@ def make_video(puzzles, out_dir, tag, seg=15, ff=None, style=None):
     W, H = 1920, 1080
     # one continuous piece of music for the whole video — unique to this video
     total = seg * len(puzzles)
-    music = _unique_music(out_dir, tag, total, style=style)
+    music = _unique_music(out_dir, tag, total, style=style, loopable=True)
     parts = []
     for i, pz in enumerate(puzzles, 1):
         frame = board_frame(pz, i, out_dir, tag, W, H)
@@ -365,9 +420,11 @@ def make_short(pz, out_dir, tag, i, ff=None, seg=15, style=None):
     os.makedirs(out_dir, exist_ok=True)
     sw, sh = 1080, 1920
     frame = board_frame(pz, i, out_dir, tag, sw, sh, suffix="s")
-    music = _unique_music(out_dir, f"{tag}_s{i}", seg, style=style)
+    music = _unique_music(out_dir, f"{tag}_s{i}", seg, style=style,
+                          loopable=True)
     final = os.path.join(out_dir, f"{tag}_short{i}.mp4")
-    subprocess.run([ff, "-y", "-loop","1","-t",str(seg),"-i",frame,"-i",music,
+    subprocess.run([ff, "-y", "-loop","1","-t",str(seg),"-i",frame,
+        "-stream_loop","-1","-i",music,
         "-filter_complex", f"[0:v]scale={sw}:{sh},fps=25[v]",
         "-map","[v]","-map","1:a","-t",str(seg),
         "-af","volume=1.0,alimiter=limit=0.95:attack=5:release=50,"

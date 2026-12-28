@@ -228,25 +228,30 @@ def make_thumb(script: dict, pz: dict, dest: Path, w: int, h: int,
         canvas = Image.new("RGB", (w, h), (30, 31, 33))
     draw = ImageDraw.Draw(canvas, "RGBA")
 
-    # soft dark gradient: nothing at its top edge, ~150 alpha at the floor,
-    # so the band reads clearly but the picture underneath still breathes
-    band_top = int(h * (0.74 if w > h else 0.76))
-    grad = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grad)
-    peak = 150
-    for y in range(band_top, h):
-        t = (y - band_top) / max(1, h - band_top)
-        gd.line([(0, y), (w, y)], fill=(0, 0, 0, int(peak * t * t)))
-    canvas = Image.alpha_composite(canvas.convert("RGBA"), grad).convert("RGB")
+    # Glassy black band sitting just below the middle.  The old floor
+    # gradient buried the caption under the YouTube duration/Shorts UI -
+    # the owner could not see it at all - so the band is now a bounded
+    # semi-transparent slab (alpha 150, rounded corners) centred around
+    # 59% of the height: clearly visible, still letting the art breathe
+    # above and below it.
+    band_top = int(h * (0.485 if w > h else 0.495))
+    band_bot = int(h * (0.695 if w > h else 0.700))
+    band = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(band)
+    inset = max(8, int(w * 0.02))
+    radius = max(12, int(h * 0.018))
+    bd.rounded_rectangle([inset, band_top, w - inset, band_bot],
+                         radius=radius, fill=(0, 0, 0, 150))
+    canvas = Image.alpha_composite(canvas.convert("RGBA"), band).convert("RGB")
     draw = ImageDraw.Draw(canvas, "RGBA")
 
     face = _font_path("arialbd.ttf")
     face = str(face) if face else None
-    band_h = h - band_top
+    band_h = band_bot - band_top
 
     line1 = "CHESS PUZZLES"
     line2 = f"PART {part}" if part else ""
-    fsize = int(h * (0.072 if w > h else 0.052))
+    fsize = int(h * (0.078 if w > h else 0.055))
     while True:
         font = ImageFont.truetype(face, fsize) if face else ImageFont.load_default()
         fits = ((not face)

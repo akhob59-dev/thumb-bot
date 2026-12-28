@@ -42,3 +42,6 @@ piper/
 
 # operational logs stay local - both runners write them and they only cause merge conflicts
 factory/state/logs/
+
+# stray local helper, never part of the repo
+check_auth.ps1

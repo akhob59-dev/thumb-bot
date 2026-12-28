@@ -17,7 +17,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-POOL = HERE.parent / "puzzles_pool.jsonl"
+POOL = HERE.parent / "puzzles_pool_big.jsonl"   # 200k fresh FENs - the old
+                                                # 10,920 pool cycled every 910
+                                                # episodes and cloned puzzles
 CONTENT = HERE / "content_chess"
 
 TARGET_EPISODES = 12500        # 12,500 x (1 long + 3 shorts) = 50,000 videos
@@ -79,10 +81,36 @@ def label_for(puzzles: list[dict]) -> str:
 
 def main() -> int:
     target = int(sys.argv[1]) if len(sys.argv) > 1 else TARGET_EPISODES
-    pool = [json.loads(line) for line in
-            POOL.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # every FEN already placed in an existing episode is locked out of the
+    # donor pool, so a new episode can never repeat an old puzzle (the owner
+    # forbids duplicate puzzles, ever)
+    used: set[str] = set()
+    for p in CONTENT.glob("chess_part*.json"):
+        if "_short" in p.stem:
+            continue
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for pz in doc.get("puzzles", ()):
+            fen = pz.get("fen", "")
+            if fen:
+                used.add(fen)
+    pool, pool_seen = [], set()
+    for line in POOL.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        p = json.loads(line)
+        fen = p.get("fen", "")
+        if not fen or fen in used or fen in pool_seen:
+            continue
+        pool_seen.add(fen)
+        pool.append(p)
     if not pool:
         print("pool is empty")
+        return 1
+    if len(pool) < PER_LONG:
+        print(f"only {len(pool)} fresh puzzles left - cannot build episodes")
         return 1
     have = []
     for p in CONTENT.glob("chess_part*.json"):
