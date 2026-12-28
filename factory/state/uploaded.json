@@ -1,0 +1,395 @@
+{
+  "uploaded": {
+    "125332525a8207f83c226c2826b43300c2ab05ebe74e686c04b0e3bbbb4880fd": {
+      "videoId": "O7mpBkf7N_8",
+      "url": "https://youtu.be/O7mpBkf7N_8",
+      "title": "5 Chess Puzzles That Will Ruin Your Confidence (Part 1)",
+      "folder": "2_chess_hkay7645",
+      "file": "video_long.mp4",
+      "uploaded_at": "2026-09-27T03:06:35+00:00",
+      "size": 14074785,
+      "note": "re-keyed after CRF-14 re-encode; already live"
+    },
+    "26cd7671e832a21c0b076ec794d47fc3dbcee48a4348e9225f68b4d0bbf26eef": {
+      "videoId": "InqK6ltjVvA",
+      "url": "https://youtu.be/InqK6ltjVvA",
+      "title": "The Mate You Miss Every Time #Shorts",
+      "folder": "2_chess_hkay7645",
+      "file": "video_short.mp4",
+      "uploaded_at": "2026-09-27T03:06:35+00:00",
+      "size": 390039,
+      "note": "re-keyed after CRF-14 re-encode; already live"
+    },
+    "781a3b6b6882d2f2b85893936a5f858ceec87e3b957c0c61776b854b40d41f56": {
+      "videoId": "LaH9vlW4YMg",
+      "url": "https://youtu.be/LaH9vlW4YMg",
+      "title": "5 Chess Puzzles That Will Ruin Your Confidence (Part 2)",
+      "folder": "2_chess_hkay7645/part2",
+      "file": "video_long.mp4",
+      "uploaded_at": "2026-09-30T02:20:00+00:00",
+      "size": 10630401,
+      "note": "part 2, uploaded via Data API"
+    },
+    "177e280540d8a69b68985ef61083018ef739c47daa108fe2bfa99b2872647a02": {
+      "videoId": "0DP7MlWe_uc",
+      "url": "https://youtu.be/0DP7MlWe_uc",
+      "title": "One Move Away From Losing #Shorts",
+      "folder": "2_chess_hkay7645/part2",
+      "file": "video_short.mp4",
+      "uploaded_at": "2026-09-30T02:20:00+00:00",
+      "size": 275556,
+      "note": "part 2, uploaded via Data API"
+    },
+    "4f5c0d90c456e1f8bbffaab62bf4ce03180eb0148ed4147dbcf9a8f625371799": {
+      "videoId": "NKWflZ8Fpk4",
+      "url": "https://youtu.be/NKWflZ8Fpk4",
+      "title": "What Actually Changes After 30 (It's Not What You Think)",
+      "folder": "ci",
+      "file": "age.mp4",
+      "uploaded_at": "2026-09-30T16:04:31+00:00",
+      "size": 15013493
+    },
+    "4143b2c33db80c16d4948a6820d1eedc6cd06446e730b2876943a4df68df9b19": {
+      "videoId": "6MyJUO6z580",
+      "url": "https://youtu.be/6MyJUO6z580",
+      "title": "What Actually Changes After 30 (It's Not What You Think) #Shorts",
+      "folder": "ci",
+      "file": "age_short.mp4",
+      "uploaded_at": "2026-09-30T16:04:34+00:00",
+      "size": 16341142
+    },
+    "90bb41ca911b305f02e861ed99ecd80a135084c4eab80b7996c025cec6247258": {
+      "videoId": "-pWD5Q9detQ",
+      "url": "https://youtu.be/-pWD5Q9detQ",
+      "title": "Your Attention Span Is Being Trained Against You",
+      "folder": "ci",
+      "file": "attention.mp4",
+      "uploaded_at": "2026-10-02T15:58:01+00:00",
+      "size": 12747976
+    },
+    "8a2c2f78593ac0c8c7ae64de14d7e61752fda8870adaf71787cc29e24bd54197": {
+      "videoId": "eaMETYPEWss",
+      "url": "https://youtu.be/eaMETYPEWss",
+      "title": "Your Attention Span Is Being Trained Against You #Shorts",
+      "folder": "ci",
+      "file": "attention_short.mp4",
+      "uploaded_at": "2026-10-02T15:58:02+00:00",
+      "size": 16904452
+    },
+    "3dc71e64e049353b26de1031308ab8f0b6043b3d95d2efba3e0ce4ad08a1a8e1": {
+      "videoId": "-Jt9NDacNLk",
+      "url": "https://youtu.be/-Jt9NDacNLk",
+      "title": "Your Brain Deletes Most Of What You Experience",
+      "folder": "ci",
+      "file": "brain.mp4",
+      "uploaded_at": "2026-10-03T14:25:17+00:00",
+      "size": 30811905
+    },
+    "8af2e21f7ee1b6649a28e5723637d6d00a202153bd39b6bbc222e17427de981a": {
+      "videoId": "HfUBXXCbEsc",
+      "url": "https://youtu.be/HfUBXXCbEsc",
+      "title": "Your Brain Deletes Most Of What You Experience #Shorts",
+      "folder": "ci",
+      "file": "brain_short.mp4",
+      "uploaded_at": "2026-10-03T14:25:19+00:00",
+      "size": 25979284
+    },
+    "63c3d124f22dbfc64fa074b7fc64d0ee135b0550c41a59d0f40a1b5eccb2d836": {
+      "videoId": "dUqRzuZYDds",
+      "url": "https://youtu.be/dUqRzuZYDds",
+      "title": "What Coffee Actually Does To Your Brain",
+      "folder": "ci",
+      "file": "coffee_truth.mp4",
+      "uploaded_at": "2026-10-04T14:57:47+00:00",
+      "size": 23636013
+    },
+    "299358e254e20ea3e1d0b2fba55bc17d0fac4e3c4febf07c376a329a498d3f11": {
+      "videoId": "-9o67SDPA8A",
+      "url": "https://youtu.be/-9o67SDPA8A",
+      "title": "What Coffee Actually Does To Your Brain #Shorts",
+      "folder": "ci",
+      "file": "coffee_truth_short.mp4",
+      "uploaded_at": "2026-10-04T14:57:50+00:00",
+      "size": 13526817
+    },
+    "4ec31be7ec720dd989f6301d47798f76f1c272cb078fdbf7dbaac04bd4b5a57e": {
+      "videoId": "040SAbfctFk",
+      "url": "https://youtu.be/040SAbfctFk",
+      "title": "What Cold Water Does To Your Body (And Why It Shocks You)",
+      "folder": "ci",
+      "file": "cold.mp4",
+      "uploaded_at": "2026-10-12T07:50:15+00:00",
+      "size": 416516354
+    },
+    "16c68572202ad61c2837d841d949017c782b8ff0350c28a54f2dec8edecf3fc3": {
+      "videoId": "9_sxoiuSo78",
+      "url": "https://youtu.be/9_sxoiuSo78",
+      "title": "What Cold Water Does To Your Body (And Why It Shocks You) #Shorts",
+      "folder": "ci",
+      "file": "cold_short.mp4",
+      "uploaded_at": "2026-10-12T07:50:27+00:00",
+      "size": 22976093
+    },
+    "c3d9517531edc72b1ca0f53e14e7dde2680aa824e2bac9c4db683e462108a135": {
+      "videoId": "SZmdvSLQ79M",
+      "url": "https://youtu.be/SZmdvSLQ79M",
+      "title": "Confidence Is A Skill, Not A Personality Trait",
+      "folder": "ci",
+      "file": "confidence.mp4",
+      "uploaded_at": "2026-10-13T14:43:44+00:00",
+      "size": 255281998
+    },
+    "f9fbca764b7dddcc7d79ac4e6ea44628107f61ba54d8ab2ec736e8eb64a56f9d": {
+      "videoId": "tpQ-oatFBXg",
+      "url": "https://youtu.be/tpQ-oatFBXg",
+      "title": "Confidence Is A Skill, Not A Personality Trait #Shorts",
+      "folder": "ci",
+      "file": "confidence_short.mp4",
+      "uploaded_at": "2026-10-13T14:43:51+00:00",
+      "size": 11866157
+    },
+    "30d3e105dae6625199292580b1054b23c9240ec20ba89db56568ddcf290a3358": {
+      "videoId": "L7vDdCVKajg",
+      "url": "https://youtu.be/L7vDdCVKajg",
+      "title": "Your Brain Decides Before You Know It",
+      "folder": "ci",
+      "file": "decision.mp4",
+      "uploaded_at": "2026-10-14T16:41:10+00:00",
+      "size": 247295845
+    },
+    "c4979b2fcfe9cd7f40f2c31bac73f45d39ef16df834587cca214fbebbcd035da": {
+      "videoId": "kAexksvuXm8",
+      "url": "https://youtu.be/kAexksvuXm8",
+      "title": "Your Brain Decides Before You Know It #Shorts",
+      "folder": "ci",
+      "file": "decision_short.mp4",
+      "uploaded_at": "2026-10-14T16:41:14+00:00",
+      "size": 12375085
+    },
+    "b7709fab69f300c21b4ec998d5d9d63f6a23851cc377470dd834eaaf31981bae": {
+      "videoId": "oruy0iudrPM",
+      "url": "https://youtu.be/oruy0iudrPM",
+      "title": "The 90 Minute Rule That Explains Your Work Day",
+      "folder": "ci",
+      "file": "focus.mp4",
+      "uploaded_at": "2026-10-16T13:56:22+00:00",
+      "size": 252507129
+    },
+    "ea69cffb1bd2970e8c120df0894a6bbea74f0948bf3cb8d7a5e879bda30e592b": {
+      "videoId": "Sfh1YNj1x5M",
+      "url": "https://youtu.be/Sfh1YNj1x5M",
+      "title": "The 90 Minute Rule That Explains Your Work Day #Shorts",
+      "folder": "ci",
+      "file": "focus_short.mp4",
+      "uploaded_at": "2026-10-16T13:56:40+00:00",
+      "size": 28969275
+    },
+    "c63ace20710334255a584f04415bd3b367a88e72d410237f4349f69fdb810dd0": {
+      "videoId": "YoDbukJBnkE",
+      "url": "https://youtu.be/YoDbukJBnkE",
+      "title": "The Truth About Willpower Nobody Tells You",
+      "folder": "ci",
+      "file": "lie2.mp4",
+      "uploaded_at": "2026-10-17T22:53:51+00:00",
+      "size": 262327415
+    },
+    "b68091c817df5ed4c7d136d328697c4df45ac14237f8ab9852bd326b98818973": {
+      "videoId": "ZrQWGvjyVk4",
+      "url": "https://youtu.be/ZrQWGvjyVk4",
+      "title": "The Truth About Willpower Nobody Tells You #Shorts",
+      "folder": "ci",
+      "file": "lie2_short.mp4",
+      "uploaded_at": "2026-10-17T22:53:58+00:00",
+      "size": 13904657
+    },
+    "fbd2fa2bcfab6a31c82f0796f48edc79af9adc34fc58fb757a1a00c5a713b87d": {
+      "videoId": "otXHrlusl0A",
+      "url": "https://youtu.be/otXHrlusl0A",
+      "title": "Nihilism — The Cold Version",
+      "folder": "ci",
+      "file": "m00000.mp4",
+      "uploaded_at": "2026-10-18T04:14:22+00:00",
+      "size": 602361441
+    },
+    "c704958d6b5c273ba3ccd3bffeb33eb142618c32877af1110fcc1afecbb6f846": {
+      "videoId": "bpADwjyPBM4",
+      "url": "https://youtu.be/bpADwjyPBM4",
+      "title": "Nihilism — The Cold Version #Shorts",
+      "folder": "ci",
+      "file": "m00000_short.mp4",
+      "uploaded_at": "2026-10-19T01:17:32+00:00",
+      "size": 32485149
+    },
+    "e78e1adc65a1bde34c436f57c19cc28ab6c339017c7bd3ffacafee6810519124": {
+      "videoId": "gz8tMI9WVC4",
+      "url": "https://youtu.be/gz8tMI9WVC4",
+      "title": "Absurdism — What Science Actually Says",
+      "folder": "ci",
+      "file": "m00001.mp4",
+      "uploaded_at": "2026-10-21T13:47:21+00:00",
+      "size": 0
+    },
+    "41ee25f921534a3d5b79f25b7d6e485f2900a86854bfc51594994dcc667e6d45": {
+      "videoId": "yRYLv_505J0",
+      "url": "https://youtu.be/yRYLv_505J0",
+      "title": "Absurdism — What Science Actually Says #Shorts",
+      "folder": "ci",
+      "file": "m00001_short.mp4",
+      "uploaded_at": "2026-10-22T01:26:41+00:00",
+      "size": 29906699
+    },
+    "490d3af27425fd9120d398aaae5717fdceea3f9c2d54fd31c60564c61658830d": {
+      "videoId": "j2WBZhw4GJA",
+      "url": "https://youtu.be/j2WBZhw4GJA",
+      "title": "The Nihilist Reading Of L'enfer c'est les autres",
+      "folder": "ci",
+      "file": "m00002.mp4",
+      "uploaded_at": "2026-10-23T01:33:16+00:00",
+      "size": 459156261
+    },
+    "fab4b98801034386f8b7dc1ae6e8506b56a183af54d8f61a91c9c61bad4015ea": {
+      "videoId": "CzvUI2v0ZNc",
+      "url": "https://youtu.be/CzvUI2v0ZNc",
+      "title": "The Nihilist Reading Of L'enfer c'est les autres #Shorts",
+      "folder": "ci",
+      "file": "m00002_short.mp4",
+      "uploaded_at": "2026-10-24T01:40:44+00:00",
+      "size": 19664388
+    },
+    "a1381f4638e46140649d0ce2489d0c049367f5d7c0349f077df691023b8bcb0b": {
+      "videoId": "VEVvs2TbQH8",
+      "url": "https://youtu.be/VEVvs2TbQH8",
+      "title": "The Dark Truth About History of nihilism",
+      "folder": "ci",
+      "file": "m00003.mp4",
+      "uploaded_at": "2026-10-25T01:17:59+00:00",
+      "size": 725353914
+    },
+    "f41f25b90348df4fc925907eb74f1345c6a2191d0dddceeb95c156cf9a4237e1": {
+      "videoId": "ifreI9jA5og",
+      "url": "https://youtu.be/ifreI9jA5og",
+      "title": "The Dark Truth About History of nihilism #Shorts",
+      "folder": "ci",
+      "file": "m00003_short.mp4",
+      "uploaded_at": "2026-10-26T01:17:10+00:00",
+      "size": 33452294
+    },
+    "db687b31c80e66ca5ec78759d25cc273451c7b82980b71ab5c0635f87a4c0a42": {
+      "videoId": "44p7oDfvGJo",
+      "url": "https://youtu.be/44p7oDfvGJo",
+      "title": "Russian nihilist movement — Why You Feel It, And Who Decided",
+      "folder": "ci",
+      "file": "m00004.mp4",
+      "uploaded_at": "2026-10-27T00:29:54+00:00",
+      "size": 660917757
+    },
+    "fa5c1151612cf84c4c55321e11661b4d4dfac6286d082f3938a57757c0cb08e5": {
+      "videoId": "JwftJ9c965w",
+      "url": "https://youtu.be/JwftJ9c965w",
+      "title": "Russian nihilist movement — Why You Feel It, And Who Decided #Shorts",
+      "folder": "ci",
+      "file": "m00004_short.mp4",
+      "uploaded_at": "2026-10-28T00:27:14+00:00",
+      "size": 114318895
+    },
+    "e709cf75e09c775d2c631ff07d0293809dbc445f37a1ee57d323aebd6cec88a5": {
+      "videoId": "rz2xHVHM0sQ",
+      "url": "https://youtu.be/rz2xHVHM0sQ",
+      "title": "The Void (philosophy) — Survival, Reproduction, Illusion",
+      "folder": "ci",
+      "file": "m00005.mp4",
+      "uploaded_at": "2026-10-29T00:52:34+00:00",
+      "size": 562360070
+    },
+    "d00c037e3ab81a9b330cc823891dd9cd78ee80e7f3422166f3ed399e4ca60904": {
+      "videoId": "h_EMuk7Y6Ks",
+      "url": "https://youtu.be/h_EMuk7Y6Ks",
+      "title": "The Void (philosophy) — Survival, Reproduction, Illusion #Shorts",
+      "folder": "ci",
+      "file": "m00005_short.mp4",
+      "uploaded_at": "2026-10-30T00:58:14+00:00",
+      "size": 29968095
+    },
+    "c94e02248e2a5bf3e80e4f1604d78ee0d5bff55a83f0414eb5f254626da0a1ad": {
+      "videoId": "se5n5VhjnKs",
+      "url": "https://youtu.be/se5n5VhjnKs",
+      "title": "Will to power — The Cold Version",
+      "folder": "ci",
+      "file": "m00006.mp4",
+      "uploaded_at": "2026-10-31T00:37:20+00:00",
+      "size": 518884362
+    },
+    "71775544b624b2cad7f1d4c65baa6ca9604c651b921063fc73b97fd7c00ba7aa": {
+      "videoId": "t2YsKcPIsrs",
+      "url": "https://youtu.be/t2YsKcPIsrs",
+      "title": "Will to power — The Cold Version #Shorts",
+      "folder": "ci",
+      "file": "m00006_short.mp4",
+      "uploaded_at": "2026-11-01T00:19:16+00:00",
+      "size": 28823191
+    },
+    "0d6ee800ccf577a2796ae46c5a5bf88a30be422324f05a2ace0ee177aff2370a": {
+      "videoId": "Qotx-DD7mFg",
+      "url": "https://youtu.be/Qotx-DD7mFg",
+      "title": "The Dark Truth About 764 (organization)",
+      "folder": "ci",
+      "file": "m00007.mp4",
+      "uploaded_at": "2026-11-02T00:31:51+00:00",
+      "size": 620338286
+    },
+    "b9f492c9365e16e454d8bd9aa10157c0f7156996c3179c3c15eeb035825be8d1": {
+      "videoId": "zyukHX_GFTU",
+      "url": "https://youtu.be/zyukHX_GFTU",
+      "title": "The Dark Truth About 764 (organization) #Shorts",
+      "folder": "ci",
+      "file": "m00007_short.mp4",
+      "uploaded_at": "2026-11-03T03:01:59+00:00",
+      "size": 34550602
+    },
+    "1d170064f11363696b6593c130db4da94627752568629252155370c1e6a915cd": {
+      "videoId": "wbltMzLmszw",
+      "url": "https://youtu.be/wbltMzLmszw",
+      "title": "2024 Abundant Life Christian School shooting — Meaning, Genes, And Nothing Else",
+      "folder": "ci",
+      "file": "m00008.mp4",
+      "uploaded_at": "2026-11-04T01:21:06+00:00",
+      "size": 498311881
+    },
+    "bc6db45770160a9ac878e2d519bc37802bc8bce9efa24feac0bb7f41d7878799": {
+      "videoId": "N2I2pEqETSg",
+      "url": "https://youtu.be/N2I2pEqETSg",
+      "title": "2024 Abundant Life Christian School shooting — Meaning, Genes, And Nothing Else #Shorts",
+      "folder": "ci",
+      "file": "m00008_short.mp4",
+      "uploaded_at": "2026-11-05T01:43:44+00:00",
+      "size": 31043206
+    },
+    "95135e12cc770aaede57a72e82606066ae4028db10e026506b7b3ca483665c12": {
+      "videoId": "D6S4WSqikQI",
+      "url": "https://youtu.be/D6S4WSqikQI",
+      "title": "The Nihilist Reading Of CVLT (organization)",
+      "folder": "ci",
+      "file": "m00009.mp4",
+      "uploaded_at": "2026-11-06T01:41:53+00:00",
+      "size": 646260343
+    },
+    "7c73b14f05a076708ea44d66b838127c3c54d80fbd72f3e4c135852b59876479": {
+      "videoId": "jtyWWszvGlc",
+      "url": "https://youtu.be/jtyWWszvGlc",
+      "title": "The Nihilist Reading Of CVLT (organization) #Shorts",
+      "folder": "ci",
+      "file": "m00009_short.mp4",
+      "uploaded_at": "2026-11-07T00:46:56+00:00",
+      "size": 24941118
+    },
+    "dbc7ff3c5e6e16528d68236ceb91944090c96e9fb9d1163931766831e8226381": {
+      "videoId": "5eOomB3Jnvo",
+      "url": "https://youtu.be/5eOomB3Jnvo",
+      "title": "2026 Islamic Center of San Diego shooting — Survival, Reproduction, Illusion",
+      "folder": "ci",
+      "file": "m00010.mp4",
+      "uploaded_at": "2026-11-08T00:28:22+00:00",
+      "size": 608474326
+    }
+  }
+}

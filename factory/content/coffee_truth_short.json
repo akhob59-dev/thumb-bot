@@ -1,0 +1,45 @@
+{
+  "slug": "coffee_truth_short",
+  "title": "What Coffee Actually Does To Your Brain #Shorts",
+  "orientation": "portrait",
+  "voice": "en-US-AvaMultilingualNeural",
+  "thumb_text": "10 MINUTES",
+  "thumb_stock": "coffee cup steam dark",
+  "description": "Coffee does not give you energy. That is the first thing to understand. Nothing in that cup adds fuel to your body.\n\nAnd here is the trap. Since the adenosine was only blocked, never cleared, it comes back all at once. That is the crash. You were never tired. You were just borrowing from tomorrow.\n\nMade with AI assistance.\n\n#coffee #caffeine #science #brain #health\n",
+  "tags": [
+    "coffee",
+    "caffeine",
+    "science",
+    "brain",
+    "health",
+    "biology",
+    "facts",
+    "education",
+    "shorts",
+    "youtube shorts"
+  ],
+  "scenes": [
+    {
+      "stock": "coffee pouring cup",
+      "narration": "Coffee does not give you energy. Nothing in that cup adds fuel to your body."
+    },
+    {
+      "stock": "laboratory molecular model",
+      "narration": "Caffeine looks almost like adenosine, so it blocks the receptors that make you feel tired. The tiredness is still there. You just cannot feel it."
+    },
+    {
+      "stock": "hourglass sand passing",
+      "narration": "Six hours later, half the caffeine is still in your bloodstream. That three o'clock cup is still working at nine."
+    },
+    {
+      "stock": "person sleeping bed night",
+      "narration": "Since the adenosine was only blocked, never cleared, it returns all at once. That is the crash. You were borrowing from tomorrow."
+    },
+    {
+      "stock": "desk clock hours",
+      "narration": "For sleep, cut off eight to ten hours before bed, and remember that the afternoon dip is not a coffee problem."
+    }
+  ],
+  "_summary_of": "coffee_truth",
+  "_words": 103
+}

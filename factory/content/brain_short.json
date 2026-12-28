@@ -1,0 +1,49 @@
+{
+  "slug": "brain_short",
+  "title": "Your Brain Deletes Most Of What You Experience #Shorts",
+  "orientation": "portrait",
+  "voice": "en-US-AvaMultilingualNeural",
+  "thumb_text": "99% DELETED",
+  "thumb_stock": "brain neurons abstract",
+  "description": "Every second your senses deliver far more information than you could ever process, so almost all of it is discarded before you notice.\n\nA day with nothing new in it will be deleted almost entirely. That is not a memory flaw. That is the design.\n\nMade with AI assistance.\n\n#facts #science #psychology #education #learn\n",
+  "tags": [
+    "facts",
+    "science",
+    "psychology",
+    "education",
+    "learn",
+    "documentary",
+    "brain",
+    "interesting facts",
+    "shorts",
+    "youtube shorts"
+  ],
+  "scenes": [
+    {
+      "stock": "brain neurons abstract",
+      "narration": "Every second your senses deliver far more information than you could ever process, so almost all of it is discarded before you notice."
+    },
+    {
+      "stock": "basketball players passing ball",
+      "narration": "In experiments, roughly half of viewers fail to notice a large unexpected event when their attention is counting something else."
+    },
+    {
+      "stock": "person walking street routine",
+      "narration": "You can walk the same route for years and not remember a detail of it. Nothing triggered a reason to keep it."
+    },
+    {
+      "stock": "shadow memory dark silhouette",
+      "narration": "Traumatic memories work the same way. The recording system keeps the emotion and drops the context."
+    },
+    {
+      "stock": "person experiencing something new",
+      "narration": "Novelty, emotion and attention all mark a moment as worth keeping. You can bias the system on purpose."
+    },
+    {
+      "stock": "blank calendar empty page",
+      "narration": "A day with nothing new in it will be deleted almost entirely. That is not a memory flaw. That is the design."
+    }
+  ],
+  "_summary_of": "brain",
+  "_words": 121
+}

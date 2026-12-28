@@ -1,0 +1,49 @@
+{
+  "slug": "cold_short",
+  "title": "What Cold Water Does To Your Body (And Why It Shocks You) #Shorts",
+  "orientation": "portrait",
+  "voice": "en-US-AvaMultilingualNeural",
+  "thumb_text": "30 SECONDS",
+  "thumb_stock": "cold water splash",
+  "description": "The first reaction is not adaptation. It is panic. Cold water triggers a gasp reflex you cannot consciously override.\n\nStart with cold water at the end of a normal shower. The controlled dose is where the benefit lives.\n\nMade with AI assistance.\n\n#facts #science #psychology #education #learn\n",
+  "tags": [
+    "facts",
+    "science",
+    "psychology",
+    "education",
+    "learn",
+    "documentary",
+    "brain",
+    "interesting facts",
+    "shorts",
+    "youtube shorts"
+  ],
+  "scenes": [
+    {
+      "stock": "cold water splash",
+      "narration": "Cold water does not start with adaptation. It starts with a gasp reflex you cannot consciously override."
+    },
+    {
+      "stock": "swimmer open water",
+      "narration": "That gasp can pull water into your lungs, which is why open water is dangerous even for strong swimmers."
+    },
+    {
+      "stock": "clinic blood pressure",
+      "narration": "Within seconds your blood vessels clamp shut and blood pressure jumps sharply, which is why cold exposure is risky for untrained hearts."
+    },
+    {
+      "stock": "thermometer cold water",
+      "narration": "Temperature decides severity. Water near fifteen degrees produces a far stronger shock response than water near twenty five."
+    },
+    {
+      "stock": "shower head water",
+      "narration": "Past the first minute, adrenaline and noradrenaline surge, and that is the alertness people report afterwards. Most studies on it remain small."
+    },
+    {
+      "stock": "bathroom mirror morning",
+      "narration": "Start with cold water at the end of a normal shower. The controlled dose is where any benefit lives."
+    }
+  ],
+  "_summary_of": "cold",
+  "_words": 117
+}

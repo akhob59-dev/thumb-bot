@@ -1,0 +1,49 @@
+{
+  "slug": "decision_short",
+  "title": "Your Brain Decides Before You Know It #Shorts",
+  "orientation": "portrait",
+  "voice": "en-US-AvaMultilingualNeural",
+  "thumb_text": "7 SECONDS EARLY",
+  "thumb_stock": "person thinking decision",
+  "description": "Neuroscientists can detect a decision forming seconds before you are aware of having made one. Your conscious self is often the last to know.\n\nYou are not slower than your brain. You are simply notified after the fact.\n\nMade with AI assistance.\n\n#facts #science #psychology #education #learn\n",
+  "tags": [
+    "facts",
+    "science",
+    "psychology",
+    "education",
+    "learn",
+    "documentary",
+    "brain",
+    "interesting facts",
+    "shorts",
+    "youtube shorts"
+  ],
+  "scenes": [
+    {
+      "stock": "person thinking decision",
+      "narration": "Neuroscientists can detect a decision forming seconds before you are aware of having made one. Your conscious self is often the last to know."
+    },
+    {
+      "stock": "mri scanner machine",
+      "narration": "In some studies, brain patterns predicted a button press up to ten seconds before the person reported deciding."
+    },
+    {
+      "stock": "conflicted person window light",
+      "narration": "That ordering explains doubt. The choice is already running when your mind catches up and starts questioning it."
+    },
+    {
+      "stock": "late night desk work",
+      "narration": "Under fatigue the automatic systems take over, which is why late night decisions repeat old patterns instead of breaking them."
+    },
+    {
+      "stock": "morning coffee thought",
+      "narration": "The practical fix is to make big decisions in the morning, when the deliberate system still has fuel."
+    },
+    {
+      "stock": "calm person looking horizon",
+      "narration": "You are not slower than your brain. You are simply notified after the fact."
+    }
+  ],
+  "_summary_of": "decision",
+  "_words": 112
+}
