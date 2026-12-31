@@ -1,0 +1,13 @@
+=== daily-chess run 5 (commit 1af5cb38e3e403f7465cc16b2e1252027ae64e2a) ===
+[chess] chess_part0010 chess_part0010_short chess_part0010_short2 chess_part0010_short3
+channel 2 (chess) -> content_chess/ (1999 episodes)
+  rendered chess_part0010 -> chess_part0010.mp4 (18.4 MB, thumb chess_part0010.jpg)
+  rendered chess_part0010_short -> chess_part0010_short.mp4 (1.2 MB, thumb chess_part0010_short.jpg)
+  rendered chess_part0010_short2 -> chess_part0010_short2.mp4 (1.2 MB, thumb chess_part0010_short2.jpg)
+  rendered chess_part0010_short3 -> chess_part0010_short3.mp4 (1.2 MB, thumb chess_part0010_short3.jpg)
+channel 2 (chess) -> out_chess/ token YT2_TOKEN_JSON
+pending 4 | dup 0 | cap 0/4 left
+  PENDING   chess_part0010 | 12 Chess Puzzles: The Threat Behind the Threat (Part 10)
+  PENDING   chess_part0010_short | 12 Chess Puzzles: The Threat Behind the Threat (Part 10) #Sh
+  PENDING   chess_part0010_short2 | 12 Chess Puzzles: The Threat Behind the Threat (Part 10) #2 
+  PENDING   chess_part0010_short3 | 12 Chess Puzzles: The Threat Behind the Threat (Part 10) #3 
