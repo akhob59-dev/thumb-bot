@@ -1,0 +1,42 @@
+=== daily-bio run 5 (commit 301321f1f268530a1296a92f76a7ec6dc47ded60) ===
+[biography] b00005 b00005_short
+
+== b00005 (landscape, 34 scenes)
+  [1/5] tts (edge-tts, free)
+        34 segments, 803.0s total
+  [2/5] stock footage (pexels, free)
+  [3/5] captions (PIL)
+        279 boxes, windows strictly sequential
+  [4/5] assemble (ffmpeg)
+        + mellow music bed (low, under the voice)
+  [5/5] thumbnail (PIL)
+  -> /home/runner/work/thumb-bot/thumb-bot/factory/out_bio/b00005.mp4
+
+== b00005_short (portrait, 7 scenes)
+  [1/5] tts (edge-tts, free)
+        7 segments, 54.3s total
+  [2/5] stock footage (pexels, free)
+  [3/5] captions (PIL)
+        23 boxes, windows strictly sequential
+  [4/5] assemble (ffmpeg)
+        + mellow music bed (low, under the voice)
+  [5/5] thumbnail (PIL)
+  -> /home/runner/work/thumb-bot/thumb-bot/factory/out_bio/b00005_short.mp4
+
+rendered 2/2
+channel 3 (biography) -> out_bio/ token YT3_TOKEN_JSON
+pending 2 | dup 0 | cap 1/1 left
+  uploading b00005 (637.8 MB)...
+Traceback (most recent call last):
+  File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 324, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 254, in main
+    st, resp = req.next_chunk()
+               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1136, in next_chunk
+    raise ResumableUploadError(resp, content)
+googleapiclient.errors.ResumableUploadError: <HttpError 401 when requesting None returned "Unauthorized". Details: "[{'message': 'Unauthorized', 'domain': 'youtube.header', 'reason': 'youtubeSignupRequired', 'location': 'Authorization', 'locationType': 'header'}]">
