@@ -112,7 +112,7 @@ def creds():
 def clean_tags(raw) -> list[str]:
     """YouTube rejects the whole upload with invalidTags when the keyword
     list exceeds its limits, so the list is hard-capped here instead of
-    trusting the meta files: <= 30 tags, <= 100 chars each, <= 350 chars
+    trusting the meta files: <= 25 tags, <= 100 chars each, <= 300 chars
     in total, no empties, no duplicates even ignoring case, no
     '#hashtag' entries (those belong in the description, not in the
     keywords)."""
@@ -126,12 +126,17 @@ def clean_tags(raw) -> list[str]:
         key = t.lower()
         if key in seen:
             continue
-        if total + len(t) > 350 or len(out) >= 30:
+        if total + len(t) > 300 or len(out) >= 25:
             break
         seen.add(key)
         out.append(t)
         total += len(t)
     return out
+
+
+# last-resort keywords if YouTube still calls the list invalid: two short,
+# plainly descriptive tags that can never trip a keyword rule
+SAFE_TAGS = ["chess", "chess puzzles"]
 
 
 def category_for(slug: str) -> str:
@@ -243,7 +248,7 @@ def main() -> int:
                                 chunksize=8 * 1024 * 1024, resumable=True)
         req = yt.videos().insert(part="snippet,status", body=body,
                                  media_body=media, notifySubscribers=True)
-        resp, attempt = None, 0
+        resp, attempt, tag_fallback = None, 0, False
         while resp is None:
             try:
                 st, resp = req.next_chunk()
@@ -256,8 +261,21 @@ def main() -> int:
                         ["errors"][0].get("reason", "")
                 except Exception:
                     pass
+                # YouTube called the keyword list invalid: cut it down to the
+                # two safe tags and rebuild the request once, instead of
+                # burning five identical retries on a list it will never take
+                if reason == "invalidTags" and not tag_fallback:
+                    tag_fallback = True
+                    print(f"\n  {slug}: invalidTags -> retrying with "
+                          f"minimal keywords")
+                    body["snippet"]["tags"] = list(SAFE_TAGS)
+                    req = yt.videos().insert(part="snippet,status",
+                                             body=body, media_body=media,
+                                             notifySubscribers=True)
+                    continue
                 if reason in ("uploadLimitExceeded", "quotaExceeded",
-                              "forbidden", "authError", "badRequest"):
+                              "forbidden", "authError", "badRequest",
+                              "invalidTags"):
                     print(f"\n  {slug}: permanent failure {reason}")
                     break
                 attempt += 1
