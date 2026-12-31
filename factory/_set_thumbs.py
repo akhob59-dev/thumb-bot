@@ -106,6 +106,17 @@ for js in sorted(SCRIPTS[ch].glob("*.json")):
     if head.get("title") and head.get("slug"):
         title2slug[str(head["title"]).strip()] = head["slug"]
 
+# upload.py publishes the auto_meta title (state/hook_ledger_<ch>.json),
+# which deliberately differs from the bank's title field - index those too
+# or every freshly uploaded video misses the match and gets no thumbnail
+import auto_meta  # noqa: E402
+hook_file = HERE / "state" / f"hook_ledger_{auto_meta.channel_key(ch)}.json"
+if hook_file.exists():
+    hooks = json.loads(hook_file.read_text(encoding="utf-8"))
+    for slug, rec in hooks.get("slugs", {}).items():
+        if rec.get("title"):
+            title2slug.setdefault(str(rec["title"]).strip(), slug)
+
 uploads = yt.channels().list(part="contentDetails", mine=True).execute()
 playlist = uploads["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
