@@ -20,6 +20,10 @@ on:
         description: "render only, do not upload"
         required: false
         default: "false"
+  # no-login trigger: push this file to fire a run by hand
+  push:
+    paths:
+      - "factory/.bio_trigger"
 
 permissions:
   contents: write
@@ -49,22 +53,40 @@ jobs:
           pip install -q -r factory/requirements.txt
           pip install -q google-api-python-client google-auth
 
+      # transcript goes to factory/state so the commit step publishes it and
+      # the failure is readable on the public repo without a github.com session
+      - name: transcript setup
+        run: |
+          mkdir -p factory/state
+          printf '=== daily-bio run %s (commit %s) ===\n' \
+            "${{ github.run_number }}" "${{ github.sha }}" \
+            > factory/state/last_bio_run.log
+
       - name: pick today's biography
         id: pick
-        run: python factory/pick.py next --channel 3
+        run: |
+          set -o pipefail
+          python factory/pick.py next --channel 3 2>&1 \
+            | tee -a factory/state/last_bio_run.log
 
       - name: render
         if: ${{ steps.pick.outputs.slugs != '' }}
         env:
           PEXELS_KEY: ${{ secrets.PEXELS_KEY }}
-        run: python factory/factory.py --batch --channel 3 --only "${{ steps.pick.outputs.slugs }}"
+        run: |
+          set -o pipefail
+          python factory/factory.py --batch --channel 3 --only "${{ steps.pick.outputs.slugs }}" 2>&1 \
+            | tee -a factory/state/last_bio_run.log
 
       - name: upload to the biography channel only
         if: ${{ steps.pick.outputs.slugs != '' && inputs.dry_run != 'true' }}
         env:
           YT3_TOKEN_JSON: ${{ secrets.YT3_TOKEN_JSON }}
           YT_TOKEN_JSON: ${{ secrets.YT3_TOKEN_JSON }}
-        run: python factory/upload.py --channel 3 --only "${{ steps.pick.outputs.slugs }}"
+        run: |
+          set -o pipefail
+          python factory/upload.py --channel 3 --only "${{ steps.pick.outputs.slugs }}" 2>&1 \
+            | tee -a factory/state/last_bio_run.log
 
       - name: advance the queue
         if: ${{ steps.pick.outputs.slugs != '' && inputs.dry_run != 'true' && success() }}
