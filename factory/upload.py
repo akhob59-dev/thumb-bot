@@ -109,6 +109,31 @@ def creds():
     return c
 
 
+def clean_tags(raw) -> list[str]:
+    """YouTube rejects the whole upload with invalidTags when the keyword
+    list exceeds its limits, so the list is hard-capped here instead of
+    trusting the meta files: <= 30 tags, <= 100 chars each, <= 350 chars
+    in total, no empties, no duplicates even ignoring case, no
+    '#hashtag' entries (those belong in the description, not in the
+    keywords)."""
+    out, seen, total = [], set(), 0
+    for t in raw or []:
+        if not isinstance(t, str):
+            continue
+        t = " ".join(t.split()).strip().strip(",")[:100]
+        if not t or t.startswith("#"):
+            continue
+        key = t.lower()
+        if key in seen:
+            continue
+        if total + len(t) > 350 or len(out) >= 30:
+            break
+        seen.add(key)
+        out.append(t)
+        total += len(t)
+    return out
+
+
 def category_for(slug: str) -> str:
     f = slug.lower()
     if "bio" in f or "trump" in f:
@@ -198,7 +223,7 @@ def main() -> int:
             "snippet": {
                 "title": title,
                 "description": str(meta.get("description", ""))[:4900],
-                "tags": list(meta.get("tags", []))[:40],
+                "tags": clean_tags(meta.get("tags", [])),
                 "categoryId": category_for(slug),
                 "defaultLanguage": "en",
                 "defaultAudioLanguage": "en",
