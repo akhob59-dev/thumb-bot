@@ -54,9 +54,13 @@ PROFILES: dict[str, dict] = {
         "token_env": "YT2_TOKEN_JSON",
         "category": "27",          # Education
         "cron": "30 8 * * *",      # 08:30 UTC = 11:00 Tehran, before the others
-        # one long (5 puzzles) plus its Shorts a day - the owner's pace
-        "daily_cap": 1,
-        "spacing_hours": 6,
+        # ONE episode a day = one 12-puzzle long + its three Shorts, so the
+        # cap counts FILES (4), not episodes.  The old cap of 1 counted one
+        # file a day, which stretched a single episode across four days and
+        # left three Shorts unpublished for a month.  Two hours apart puts
+        # the whole episode on the channel inside a single day.
+        "daily_cap": 4,
+        "spacing_hours": 2,
     },
     "3": {
         "key": "3_biography",
