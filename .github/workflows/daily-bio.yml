@@ -118,5 +118,13 @@ jobs:
             echo "no state change"
           else
             git commit -m "state: bio run ${{ github.run_number }}"
-            git push
+            # concurrent pushes (owner's machine, other runners) made this
+            # bare push fail and the transcript never reached the repo
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              echo "push attempt $i rejected, retrying"
+              git rebase --abort 2>/dev/null || true
+              sleep 20
+            done
+            exit 1
           fi

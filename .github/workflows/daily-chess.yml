@@ -120,5 +120,13 @@ jobs:
             echo "no state change"
           else
             git commit -m "state: chess run ${{ github.run_number }}"
-            git push
+            # the owner's machine and other runners push mid-run; a bare
+            # push here failed once and took the whole transcript with it
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push && exit 0
+              echo "push attempt $i rejected, retrying"
+              git rebase --abort 2>/dev/null || true
+              sleep 20
+            done
+            exit 1
           fi
