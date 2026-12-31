@@ -1,12 +1,12 @@
-=== daily-3channels run 7 (commit 2d1ac60989706683ca30565e8bc02d828c3b69fb) ===
-daily run 2026-12-31 21:30
+=== daily-3channels run 8 (commit a804f4920a89a81ba2ba992f07fcc37308db8491) ===
+daily run 2026-12-31 23:22
 chess: daily cap reached (0 left)
-science: uploaded 1/2 today, waiting on m00012_short
+science: daily cap reached (0 left)
 bio: attempt 1 failed, retrying
 bio: upload failed
 channel 3 (biography) -> out_bio/ token YT3_TOKEN_JSON
 pending 2 | dup 0 | cap 1/1 left
-  uploading b00005 (520.1 MB)...
+  uploading b00005 (534.5 MB)...
 Traceback (most recent call last):
   File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 324, in <module>
     raise SystemExit(main())
@@ -19,5 +19,5 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1136, in next_chunk
     raise ResumableUploadError(resp, content)
-googleapiclient.errors.ResumableUploadError: <HttpError 401 when requesting None returned "Unauthorized". Details: "[{'message': 'Unauthorized', 'domain': 'youtube.header', 'reason': 'youtubeSignupRequired', 'location': 'Authorization', 'locationType': 'header'}]">
+googleapiclient.errors.ResumableUploadError: <HttpError 429 when requesting None returned "Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:712282483181'.". Details: "[{'message': "Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:712282483181'.", 'domain': 'global', 'reason': 'rateLimitExceeded'}]">
 FAILURES: bio: upload failed
