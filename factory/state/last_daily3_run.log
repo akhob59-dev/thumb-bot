@@ -1,0 +1,23 @@
+=== daily-3channels run 7 (commit 2d1ac60989706683ca30565e8bc02d828c3b69fb) ===
+daily run 2026-12-31 21:30
+chess: daily cap reached (0 left)
+science: uploaded 1/2 today, waiting on m00012_short
+bio: attempt 1 failed, retrying
+bio: upload failed
+channel 3 (biography) -> out_bio/ token YT3_TOKEN_JSON
+pending 2 | dup 0 | cap 1/1 left
+  uploading b00005 (520.1 MB)...
+Traceback (most recent call last):
+  File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 324, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 254, in main
+    st, resp = req.next_chunk()
+               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1136, in next_chunk
+    raise ResumableUploadError(resp, content)
+googleapiclient.errors.ResumableUploadError: <HttpError 401 when requesting None returned "Unauthorized". Details: "[{'message': 'Unauthorized', 'domain': 'youtube.header', 'reason': 'youtubeSignupRequired', 'location': 'Authorization', 'locationType': 'header'}]">
+FAILURES: bio: upload failed
