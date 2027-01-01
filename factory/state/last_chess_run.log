@@ -1,4 +1,4 @@
-=== daily-chess run 5 (commit 1af5cb38e3e403f7465cc16b2e1252027ae64e2a) ===
+=== daily-chess run 6 (commit 945d6215ccf3abdf139822b9d041f8613f1d00ef) ===
 [chess] chess_part0010 chess_part0010_short chess_part0010_short2 chess_part0010_short3
 channel 2 (chess) -> content_chess/ (1999 episodes)
   rendered chess_part0010 -> chess_part0010.mp4 (18.4 MB, thumb chess_part0010.jpg)
@@ -6,8 +6,17 @@ channel 2 (chess) -> content_chess/ (1999 episodes)
   rendered chess_part0010_short2 -> chess_part0010_short2.mp4 (1.2 MB, thumb chess_part0010_short2.jpg)
   rendered chess_part0010_short3 -> chess_part0010_short3.mp4 (1.2 MB, thumb chess_part0010_short3.jpg)
 channel 2 (chess) -> out_chess/ token YT2_TOKEN_JSON
-pending 4 | dup 0 | cap 0/4 left
-  PENDING   chess_part0010 | 12 Chess Puzzles: The Threat Behind the Threat (Part 10)
-  PENDING   chess_part0010_short | 12 Chess Puzzles: The Threat Behind the Threat (Part 10) #Sh
-  PENDING   chess_part0010_short2 | 12 Chess Puzzles: The Threat Behind the Threat (Part 10) #2 
-  PENDING   chess_part0010_short3 | 12 Chess Puzzles: The Threat Behind the Threat (Part 10) #3 
+pending 4 | dup 0 | cap 4/4 left
+  uploading chess_part0010 (18.4 MB)...
+    45%    91%  OK chess_part0010 -> https://youtu.be/o7xZ3ueS8hE
+  chess_part0010_short: scheduled -> 2027-01-01T11:28:30Z
+  uploading chess_part0010_short (1.2 MB)...
+  OK chess_part0010_short -> https://youtu.be/1pArUDRbaoA
+  chess_part0010_short2: scheduled -> 2027-01-01T13:28:33Z
+  uploading chess_part0010_short2 (1.2 MB)...
+  OK chess_part0010_short2 -> https://youtu.be/bYib_D44iRU
+  chess_part0010_short3: scheduled -> 2027-01-01T15:28:38Z
+  uploading chess_part0010_short3 (1.2 MB)...
+  OK chess_part0010_short3 -> https://youtu.be/HlP0iAdEWOw
+
+uploaded 4; state has 38 entries
