@@ -1,13 +1,12 @@
-=== daily-3channels run 9 (commit 86043c8273a808055401ecd3bf92308001d0d029) ===
-daily run 2027-01-01 21:29
+=== daily-3channels run 10 (commit 3d69cd98b770b3a75aca010b0133d31046380653) ===
+daily run 2027-01-01 23:20
 chess: daily cap reached (0 left)
-science: published m00012 + m00012_short
 science: daily cap reached (0 left)
 bio: attempt 1 failed, retrying
 bio: upload failed
 channel 3 (biography) -> out_bio/ token YT3_TOKEN_JSON
 pending 2 | dup 0 | cap 1/1 left
-  uploading b00005 (565.1 MB)...
+  uploading b00005 (565.2 MB)...
 Traceback (most recent call last):
   File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 324, in <module>
     raise SystemExit(main())
