@@ -1,22 +1,22 @@
-=== daily-chess run 6 (commit 945d6215ccf3abdf139822b9d041f8613f1d00ef) ===
-[chess] chess_part0010 chess_part0010_short chess_part0010_short2 chess_part0010_short3
+=== daily-chess run 7 (commit 8df4449c9deb5323d0139d04ea3444f39f668393) ===
+[chess] chess_part0011 chess_part0011_short chess_part0011_short2 chess_part0011_short3
 channel 2 (chess) -> content_chess/ (1999 episodes)
-  rendered chess_part0010 -> chess_part0010.mp4 (18.4 MB, thumb chess_part0010.jpg)
-  rendered chess_part0010_short -> chess_part0010_short.mp4 (1.2 MB, thumb chess_part0010_short.jpg)
-  rendered chess_part0010_short2 -> chess_part0010_short2.mp4 (1.2 MB, thumb chess_part0010_short2.jpg)
-  rendered chess_part0010_short3 -> chess_part0010_short3.mp4 (1.2 MB, thumb chess_part0010_short3.jpg)
+  rendered chess_part0011 -> chess_part0011.mp4 (18.2 MB, thumb chess_part0011.jpg)
+  rendered chess_part0011_short -> chess_part0011_short.mp4 (1.1 MB, thumb chess_part0011_short.jpg)
+  rendered chess_part0011_short2 -> chess_part0011_short2.mp4 (1.1 MB, thumb chess_part0011_short2.jpg)
+  rendered chess_part0011_short3 -> chess_part0011_short3.mp4 (1.1 MB, thumb chess_part0011_short3.jpg)
 channel 2 (chess) -> out_chess/ token YT2_TOKEN_JSON
 pending 4 | dup 0 | cap 4/4 left
-  uploading chess_part0010 (18.4 MB)...
-    45%    91%  OK chess_part0010 -> https://youtu.be/o7xZ3ueS8hE
-  chess_part0010_short: scheduled -> 2027-01-01T11:28:30Z
-  uploading chess_part0010_short (1.2 MB)...
-  OK chess_part0010_short -> https://youtu.be/1pArUDRbaoA
-  chess_part0010_short2: scheduled -> 2027-01-01T13:28:33Z
-  uploading chess_part0010_short2 (1.2 MB)...
-  OK chess_part0010_short2 -> https://youtu.be/bYib_D44iRU
-  chess_part0010_short3: scheduled -> 2027-01-01T15:28:38Z
-  uploading chess_part0010_short3 (1.2 MB)...
-  OK chess_part0010_short3 -> https://youtu.be/HlP0iAdEWOw
+  uploading chess_part0011 (18.2 MB)...
+    45%    91%  OK chess_part0011 -> https://youtu.be/rdtDNQTDlgE
+  chess_part0011_short: scheduled -> 2027-01-02T11:19:32Z
+  uploading chess_part0011_short (1.1 MB)...
+  OK chess_part0011_short -> https://youtu.be/Pq_h8TkEuPM
+  chess_part0011_short2: scheduled -> 2027-01-02T13:19:37Z
+  uploading chess_part0011_short2 (1.1 MB)...
+  OK chess_part0011_short2 -> https://youtu.be/UxqVK2PTLAQ
+  chess_part0011_short3: scheduled -> 2027-01-02T15:19:41Z
+  uploading chess_part0011_short3 (1.1 MB)...
+  OK chess_part0011_short3 -> https://youtu.be/dp9wcg7nmj0
 
-uploaded 4; state has 38 entries
+uploaded 4; state has 42 entries
