@@ -1,4 +1,4 @@
-=== daily-bio run 6 (commit 3ba6c8b0d2265ef0f177f0b768dd227de6d5bb59) ===
+=== daily-bio run 7 (commit 531f8ae82b16d97d8556ee68eb3fd6c6c1b5efbc) ===
 [biography] b00005 b00005_short
 
 == b00005 (landscape, 34 scenes)
@@ -26,7 +26,7 @@
 rendered 2/2
 channel 3 (biography) -> out_bio/ token YT3_TOKEN_JSON
 pending 2 | dup 0 | cap 1/1 left
-  uploading b00005 (575.2 MB)...
+  uploading b00005 (565.1 MB)...
 Traceback (most recent call last):
   File "/home/runner/work/thumb-bot/thumb-bot/factory/upload.py", line 324, in <module>
     raise SystemExit(main())
